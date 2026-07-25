@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: zsh -eo pipefail {0}
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test universal build and Quick Look registration
+        env:
+          RUN_LAUNCH_SERVICES_TESTS: "1"
+        run: ./scripts/test.sh
+
+      - name: Upload development build
+        uses: actions/upload-artifact@v4
+        with:
+          name: JLabTextQuickLook-development
+          path: build/JLabTextQuickLook.app
+          if-no-files-found: error

@@ -1,0 +1,5 @@
+; Synthetic JLab input fixture
+begin parm experiment
+  ngen = 1000
+  doing_pion = 1
+end parm experiment

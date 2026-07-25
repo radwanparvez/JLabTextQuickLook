@@ -1,0 +1,10 @@
+.DS_Store
+build/
+dist/
+*.dmg
+*.p12
+*.cer
+*.p8
+*.key
+*.zip
+notarytool-*.json
