@@ -32,10 +32,12 @@ for version in "${min_versions[@]}"; do
         fail "expected macOS 13.0 deployment target, found $version"
 done
 
-bundle_version=$(/usr/libexec/PlistBuddy \
+source_bundle_version=$(/usr/libexec/PlistBuddy \
+    -c 'Print :CFBundleShortVersionString' "$project_dir/App-Info.plist")
+built_bundle_version=$(/usr/libexec/PlistBuddy \
     -c 'Print :CFBundleShortVersionString' "$plist")
-[[ "$bundle_version" == "1.3.0" ]] ||
-    fail "expected bundle version 1.3.0, found $bundle_version"
+[[ "$built_bundle_version" == "$source_bundle_version" ]] ||
+    fail "source version $source_bundle_version does not match built version $built_bundle_version"
 
 for extension in "${expected_extensions[@]}"; do
     fixture="$project_dir/fixtures/example.$extension"
