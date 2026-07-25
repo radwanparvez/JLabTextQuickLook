@@ -10,7 +10,9 @@ Versioning.
 - Prepare the project for public distribution.
 - Build a universal Apple silicon and Intel application.
 - Set the minimum supported operating system to macOS 13.
-- Add automated validation and signed, notarized DMG releases.
+- Add one-command, user-level installation and uninstallation from source.
+- Publish a source-only GitHub release with no unsigned binary downloads.
+- Preserve notarized binary release automation for possible future use.
 - Register `.inp`, `.hist`, `.report`, `.dat`, `.gen`, and `.geni` as plain
   text formats for Finder Quick Look.
 
