@@ -71,10 +71,19 @@ jobs:
           print "SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
 
       - name: Build and verify signed application
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           ./build.sh
           codesign --verify --deep --strict --verbose=2 \
             build/JLabTextQuickLook.app
+          signed_team=$(codesign -dv --verbose=4 \
+            build/JLabTextQuickLook.app 2>&1 |
+            sed -n 's/^TeamIdentifier=//p')
+          [[ "$signed_team" == "$APPLE_TEAM_ID" ]] || {
+            echo "Signed TeamIdentifier $signed_team does not match APPLE_TEAM_ID" >&2
+            exit 1
+          }
           ./scripts/test.sh
 
       - name: Notarize and staple application
